@@ -1,0 +1,201 @@
+/* --- Estilos Generales --- */
+body {
+    font-family: 'Georgia', serif;
+    line-height: 1.7;
+    color: #333;
+    background-color: #f4f8f7;
+    margin: 0;
+    padding: 20px;
+    position: relative;
+}
+
+/* --- Contenedor Principal --- */
+header, main {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 25px 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+/* --- Encabezado y Títulos --- */
+h1, h2, h3 {
+    font-family: 'Trebuchet MS', sans-serif;
+    color: #005f73;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 2em;
+    border-bottom: 2px solid #94d2bd;
+    padding-bottom: 10px;
+    margin-top: 20px;
+}
+
+h3 {
+    font-size: 1.5em;
+    color: #0a9396;
+    text-align: left;
+    margin-top: 30px;
+}
+
+/* --- Párrafos y Texto General --- */
+p {
+    text-align: justify;
+    font-size: 1.1em;
+}
+
+b, strong {
+    color: #005f73;
+}
+
+/* --- Lista de Razones (Dos Columnas) --- */
+.dos-columnas {
+    list-style: none;
+    padding-left: 0;
+    column-count: 2;
+    column-gap: 40px;
+}
+
+.dos-columnas li {
+    margin-bottom: 15px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.dos-columnas li::before {
+    content: "💕";
+    position: absolute;
+    left: 0;
+}
+
+/* --- Bloque de Cita Final --- */
+blockquote {
+    border-left: 4px solid #0a9396;
+    background-color: #e9f5f5;
+    padding: 15px 20px;
+    margin: 30px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 1.1em;
+}
+
+/* --- Líneas Horizontales --- */
+hr {
+    border: none;
+    height: 1px;
+    background-color: #bde0fe;
+    margin: 25px 0;
+}
+
+/* --- Diseño Responsivo --- */
+@media (max-width: 768px) {
+    .dos-columnas {
+        column-count: 1;
+    }
+
+    header, main {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+}
+
+/* --- Bloque de Navegación Interna --- */
+.navegacion {
+    text-align: center;
+    margin: 40px 0;
+    padding: 25px;
+    background-color: #e9f5f5;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 2;
+}
+
+.navegacion h2 {
+    margin-bottom: 20px;
+    font-size: 1.6em;
+    color: #005f73;
+    border-bottom: none;
+}
+
+.botones-nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-enlace {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #94d2bd;
+    color: #fff;
+    font-weight: bold;
+    padding: 12px 20px;
+    border-radius: 8px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-enlace:hover {
+    background-color: #0a9396;
+    transform: scale(1.05);
+}
+
+/* --- Corazón central con iniciales --- */
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 450px;
+    height: 450px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='%23ffccd5' d='M100 180C50 140 20 110 20 70C20 40 40 20 70 20C85 20 100 30 100 30C100 30 115 20 130 20C160 20 180 40 180 70C180 110 150 140 100 180Z'/%3E%3Ctext x='50%25' y='55%25' font-family='Trebuchet MS, sans-serif' font-size='50' font-weight='bold' fill='%23d6336c' text-anchor='middle' dy='.3em'%3EF %26 V%3C/text%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.25;
+    z-index: 1; /* Ahora encima del fondo pero detrás del contenido */
+    pointer-events: none;
+}
+
+/* --- Marco de corazones arriba y abajo de cada bloque --- */
+header, section, .navegacion {
+    position: relative;
+}
+
+/* Arriba */
+header::before, section::before, .navegacion::before {
+    content: "💕 💖 💕 💓Te amo 💞 💕 💝 💕";
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.6rem;
+    opacity: 0.4;
+    white-space: nowrap;
+}
+
+/* Abajo */
+header::after, section::after, .navegacion::after {
+    content: "💕 💖 💕 💓Te amo 💞 💕 💝 💕";
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.6rem;
+    opacity: 0.4;
+    white-space: nowrap;
+}
